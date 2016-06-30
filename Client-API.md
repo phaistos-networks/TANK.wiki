@@ -12,7 +12,7 @@ $> clang++ -std=c++14 app.cpp -ltank
 ```
 
 ### Issuing Requests
-- `produce()`
+- `produce()`  
 Use the produce() method to send messages to Tank.
 it accepts a single argument; a std::vector<> of `std::pair<topic_partition, std::vector<TankClient::msg>>`
 topic_partition defined as
@@ -50,11 +50,12 @@ const auto reqId = client.produce(
 In this example, we publish to topic "notifications", partition 0, 3 messages.
 Notice that the third has a key("orders_today") whereas the other do not.
 When you use produce(), all messages for each topic/partition you specify are placed together in a `bundle`.
-See later for bundle semantics.
+See Core Concepts for bundle semantics.
 
-- `consume()`
+- `consume()`  
 Use the consume() method to consume messages from Tank.
-(WIP)
+The first argument is a vector of std::pair<topic_partition, std:pair<uint64_t, uint32_t>>, and describes the data we want to retrieve. The second (max wait time) is how long to wait if we have requested to receive new data, and the last (minus size) is the minimum size of data to return if we have to wait for new data -- this is a hint.
+
 
 
 ### Getting results
