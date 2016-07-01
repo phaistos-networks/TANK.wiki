@@ -53,7 +53,7 @@ const auto reqId = client.produce(
 In this example, we publish to topic "notifications", partition 0, 3 messages.
 Notice that the third has a key("orders_today") whereas the other do not.
 When you use produce(), all messages for each topic/partition you specify are placed together in a `bundle`.
-See Core Concepts for bundle semantics.
+See [Core Concepts](../Core-Concepts) for bundle semantics.
 
 #### consume()
 ```cpp
