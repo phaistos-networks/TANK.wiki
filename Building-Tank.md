@@ -8,12 +8,13 @@ Tank depends on [our](http://phaistosnetworks.gr/) Switch library. Due to its br
 - Most of the original Switch containers/functions are more efficient than their STL counterparts, so eventually they will be brought over negating the need for the wrappers
 
 ### Compiling Tank
+Tank currently compiles on Linux. Support for MacOS(nee OSX) and may be other OS/architectures will be implemented soon.
+
 ```bash
 $> make all
 ```
 This will build both tank(the service), the tank client library(libtank.a), and a simple app that mostly demonstrates the use of the tank library. Compilation requires clang or gcc. 
 
 You  can move the tank binary anywhere you want and [run](Operation-Modes) it, and then [build an app to use it](Client-API).
-
 
 
