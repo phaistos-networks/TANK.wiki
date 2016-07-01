@@ -11,6 +11,15 @@ and link against libtank
 $> clang++ -std=c++14 app.cpp -ltank
 ```
 
+Before you use the client to connect to a stand-alone tank broker (for clustered mode, there will be a different method), you need to set the endpoint for default broker for all topic/partitions. Later, you will be able to specify a different endpoint for any topics/partitions, and if none is configured for such a pair, the default will be used.
+
+To set the default broker endpoint
+```cpp
+client.set_default_leader("127.0.0.1:1025");
+```
+the only argument is the endpoint. A Tank endpoint can be formatted as either (for example), 127.0.0.1, 127.0.0.1:1025, :1025. You may also use the tank:// scope as well.
+
+
 ### Issuing Requests
 #### produce()
 ```cpp
