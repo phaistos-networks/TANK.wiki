@@ -22,20 +22,29 @@ $> ls /data/TankTopics/orders/
 
 You can optionally create a file in any of partition directory named `config`, and in there you can specify key-value configuration options that override the topic options, which can also be specified in a file named config in the the topic directory.
 
-The config file contains key=value declarations, each in its own line.
+The config file contains key=value declarations, each in its own line. Most of those match Kafka's both in name and semantics, with a few exceptions. This is chosen for simplicity, and because many people are already familiar/using Kafka anyway, and there is no need come up with a different naming scheme.
+
+The configuration displayed here contains all available keys, along with their default value (if unspecified).
+
 ```bash
 $> cat /data/TankTopics/orders/0/config
-limits.segments.count=0
-limits.segments.size=0
+retention.segments.count=0
+retention.secs= 14,515,200           # 1 week
+retention.bytes=1444800
+log.segment.bytes=1,073,741,824      # 1GB
+log.index.interval.bytes=4096
+log.index.size.max.bytes=10,485,760  # 1 MB
+log.roll.jitter.secs=0
+log.roll.secs = 14,515,200           # 1 week
 index.interval=4096
-limits.segment.size=16777216
-limits.index.size=67108864
 ```
 
 Available configuration options include:
-- `limits.segments.count`: Maximun number of immutable segments per partition. If this not 0, and the number of such segments is greater than that number, however many oldest segments will be removed to comply with this limit.
-- `limits.segments.size`: Maximum aggregate file size of all immutable segments per partition. If this not 0, the that sum is greater than that number, however many oldest segments will be removed to comply with that limit.
-- `limits.segment.size`: If the current mutable segment file size reaches this value, it will become immutable and will be added to the list of tracked immutable segments, and a new append-only segment will be created.
-- `index.interval`: Every more than that many bytes have been added to the current append-only segment, a new index entry will be added that maps an absolute sequence number to an absolute physical file offset. The lower the number, the more accurate the resolution of sequence numbers of file offsets, and potentially the excess data for partial bundles that would be need to be transferred to clients and other replicas, but the larger the index file will get.
-- `limits.index.size`: if the current's segment index size exceeds that many bytes, Tank will roll to a new segment
-
+- `retention.segments.count`: Maximum number of immutable segments per partition. If this not 0, and the number of such segments is greater than that number, however many oldest segments will be removed to comply with this limit. Please note this count does not include the current read/write segment.
+- `retention.secs`: The approximate maximum age, in seconds, of the oldest segment to retain. Set it to 0 to disregard this option.
+- `retention.bytes`: Maximum aggregate file size of all immutable segments per partition. If this not 0, the that sum is greater than that number, however many oldest segments will be removed to comply with that limit. Please note this does not factor in the size of the current active segment.
+- `log.segment.bytes`: If the current mutable segment file size reaches this value, and this value is not 0, it will become immutable and will be added to the list of tracked immutable segments(roll operation), and a new append-only segment will be created.
+- `log.index.interval.bytes`: Every more than that many bytes have been added to the current append-only segment, a new index entry will be added that maps an absolute sequence number to an absolute physical file offset. The lower the number, the more accurate the resolution of sequence numbers of file offsets, and potentially the excess data for partial bundles that would be need to be transferred to clients and other replicas, but the larger the index file will get.
+- `log.index.size.max.bytes`: if the current's segment index size exceeds that many bytes, and this value is not 0, Tank will roll to a new segment.
+- `log.roll.secs`: The maximum time before a new log is rolled out (will apply if value is not 0).
+- `log.roll.jitter.secs`: If not 0, a maximum random jitter will be computed from [0, value) and that will be subtracted from _log.roll.secs_ value, in order to avoid thundering herd problems when rolling segments.
