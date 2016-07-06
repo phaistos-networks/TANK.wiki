@@ -5,7 +5,7 @@ Topics are categories of messages produced by producer applications, and consume
 A partition is the physical division of a topic. Partitions are used for redundancy (when not running in stand-alone mode, they are replicated to other brokers in a Tank cluster), and also facilitate partitioning work among consumers, whereas each partition is drained(consumed from) a single consumer. Also, since each partition must fit on the servers that host it, using multiple partitions allows the topic to scale beyond the size of a single node.
 
 #### Messages
-A message is made up of a value(arbitrary data, of upto 4GB in size, though typical it should be much lower than that), a time in milliseconds that represents the time the message was created, and, optionally, a key of length upto 255 characters for that message. Messages usually don't have keys, but they can be useful for compactions and stream processing topologies (compactions and stream processing is not currently implemented, they will be in future releases).  
+A message is made up of a value(arbitrary data, of upto 4GB in size, though typically it should be much lower than that), a timestamp in milliseconds that represents the time the message was created(**event time**, as opposed to **processing time** which is when a consumer - e.g a data processing engine receives the event from TANK), and, optionally, a key of length upto 255 characters for that message. Messages usually don't have keys, but they can be useful for compactions and stream processing topologies (compactions and stream processing is not currently implemented, they will be in future releases).  
 Every message is identified by a sequence number.
 
 #### Bundles
