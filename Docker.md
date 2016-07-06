@@ -1,4 +1,4 @@
-There is a Docker image on Docker Hub, so you can run tank directly like so:
+There is a Docker image on Docker Hub, so you can run Tank directly like so:
 
 ```bash
 $> mkdir -p TankTopics/events/0 TankTopics/orders/0
@@ -18,7 +18,7 @@ where localIPAddress is your local IP address.
 If you can run docker with `—net=host`, you can replace localIPAddress with 127.0.0.1
 
 
-Please note that TANK is under heavy development, so you may want to update your image periodically to take advantage of new features and bug fixes:
+Please note that Tank is under heavy development, so you may want to update your image periodically to take advantage of new features and bug fixes:
 
 ```bash
 $> docker pull phaistos/tank
