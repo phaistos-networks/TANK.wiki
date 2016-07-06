@@ -37,6 +37,8 @@ log.index.size.max.bytes=10,485,760  # 1 MB
 log.roll.jitter.secs=0
 log.roll.secs = 14,515,200           # 1 week
 index.interval=4096
+flush.messages=0
+flush.secs=0
 ```
 
 Available configuration options include:
@@ -48,3 +50,5 @@ Available configuration options include:
 - `log.index.size.max.bytes`: if the current's segment index size exceeds that many bytes, and this value is not 0, Tank will roll to a new segment.
 - `log.roll.secs`: The maximum time before a new log is rolled out (will apply if value is not 0).
 - `log.roll.jitter.secs`: If not 0, a maximum random jitter will be computed from [0, value) and that will be subtracted from _log.roll.secs_ value, in order to avoid thundering herd problems when rolling segments.
+- `flush.messages`: The number of messages accumulated on a log before they are flushed, by means of `fdatasync()` on disk. If value is set to 0, this will be ignored. Flushing is useful for resilience, and always takes place on a dedicated thread.
+- `flush.secs`: The amount of time the log can have dirty data, before a flush is forced, if value is not 0. See previous option for more information on flush semantics.
