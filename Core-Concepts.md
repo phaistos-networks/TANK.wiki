@@ -21,9 +21,9 @@ All bundles(which include messages) are stored physically in segments on each br
 
 Based on retention and limits configuration, the current segment may become an immutable segment and added to the list of other tracked immutable segments, and a new mutable segment will be created and become current.  
 
-There will always be a single mutable segment. Their log file will be named as `num.log` and their index file as `num.index`, whereas num is the sequence number of the first message stored in that segment.  
+There will always be a single mutable segment. Their log file will be named as `num_ts.log` and their index file as `num.index`, whereas num is the sequence number of the first message stored in that segment, and ts is the creation timestamp in Unix epoch time.
 
-There will be 0 or more immutable segments. Their log file will be named as `first-last.ilog` and their index file as `first.index`, whereas first is the sequence number of the first message stored in that segment, and, conversely, last sequence number of the last message stored in the segment.
+There will be 0 or more immutable segments. Their log file will be named as `first-last_ts.ilog` and their index file as `first.index`, whereas first is the sequence number of the first message stored in that segment, and, conversely, last sequence number of the last message stored in the segment. ts is the creation timestamp in Unix epoch time.
 
 
 
