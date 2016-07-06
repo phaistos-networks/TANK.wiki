@@ -30,7 +30,7 @@ The configuration displayed here contains all available keys, along with their d
 $> cat /data/TankTopics/orders/0/config
 retention.segments.count=0
 retention.secs= 14,515,200           # 1 week
-retention.bytes=1444800
+retention.bytes=0
 log.segment.bytes=1,073,741,824      # 1GB
 log.index.interval.bytes=4096
 log.index.size.max.bytes=10,485,760  # 1 MB
