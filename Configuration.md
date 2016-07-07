@@ -29,13 +29,13 @@ The configuration displayed here contains all available keys, along with their d
 ```bash
 $> cat /data/TankTopics/orders/0/config
 retention.segments.count=0
-retention.secs= 604,800             # 1 week
+retention.secs= 604,800              # 1 week
 retention.bytes=0
 log.segment.bytes=1,073,741,824      # 1GB
 log.index.interval.bytes=4096
 log.index.size.max.bytes=10,485,760  # 1 MB
 log.roll.jitter.secs=0
-log.roll.secs = 604,800           # 1 week
+log.roll.secs = 604,800              # 1 week
 index.interval=4096
 flush.messages=0
 flush.secs=0
