@@ -52,7 +52,7 @@ Available configuration options include:
 - `flush.messages`: The number of messages accumulated on a log before they are flushed, by means of `fdatasync()` on disk. If value is set to 0, this will be ignored. Flushing is useful for resilience, and always takes place on a dedicated thread.
 - `flush.secs`: The amount of time the log can have dirty data, before a flush is forced, if value is not 0. See previous option for more information on flush semantics.
 
-For sizes and durations, you can use `value(unit)[,+value(unit)..` format. For example, the following are valid durations:
+For sizes and durations, you can use `value(unit)[,+value(unit)..` notations. For example, the following are valid durations:
 - 1day
 - 1week+2hours+1minute
 - 1y
