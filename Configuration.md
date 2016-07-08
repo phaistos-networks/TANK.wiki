@@ -29,8 +29,8 @@ The configuration displayed here contains all available keys, along with their d
 ```bash
 $> cat /data/TankTopics/orders/0/config
 retention.segments.count=0
-retention.secs= 604,800              # 1 week
-retention.bytes=0
+log.retention.secs= 604,800          # 1 week
+log.retention.bytes=0
 log.segment.bytes=1,073,741,824      # 1GB
 log.index.interval.bytes=4096
 log.index.size.max.bytes=10,485,760  # 1 MB
@@ -43,12 +43,12 @@ flush.secs=0
 
 Available configuration options include:
 - `retention.segments.count`: Maximum number of immutable segments per partition. If this not 0, and the number of such segments is greater than that number, however many oldest segments will be removed to comply with this limit. Please note this count does not include the current read/write segment.
-- `retention.secs`: The approximate maximum age, in seconds, of the oldest segment to retain. Set it to 0 to disregard this option.
-- `retention.bytes`: Maximum aggregate file size of all immutable segments per partition. If this not 0, the that sum is greater than that number, however many oldest segments will be removed to comply with that limit. Please note this does not factor in the size of the current active segment.
+- `log.retention.secs`: The approximate maximum age, in seconds, of the oldest segment to retain. Set it to 0 to disregard this option.
+- `log.retention.bytes`: Maximum aggregate file size of all immutable segments per partition. If this not 0, the that sum is greater than that number, however many oldest segments will be removed to comply with that limit. Please note this does not factor in the size of the current active segment.
 - `log.segment.bytes`: If the current mutable segment file size reaches this value, and this value is not 0, it will become immutable and will be added to the list of tracked immutable segments(roll operation), and a new append-only segment will be created.
-- `log.index.interval.bytes`: Every more than that many bytes have been added to the current append-only segment, a new index entry will be added that maps an absolute sequence number to an absolute physical file offset. The lower the number, the more accurate the resolution of sequence numbers of file offsets, and potentially the excess data for partial bundles that would be need to be transferred to clients and other replicas, but the larger the index file will get.
+- `log.index.interval.bytes`: Every more than that many bytes have been added to the current append-only segment, a new index entry will be added that maps an absolute sequence number to an absolute physical file offset. The lower the number, the more accurate the resolution of sequence numbers of file offsets, and potentially the excess data for partial bundles that would be need to be transferred to clients and other replicas, but the larger the index file will get, and broker may take longer time to compute the file range to stream (in the order of a few dozen or 100 microseconds typically).
 - `log.index.size.max.bytes`: if the current's segment index size exceeds that many bytes, and this value is not 0, Tank will roll to a new segment.
-- `log.roll.secs`: The maximum time before a new log is rolled out (will apply if value is not 0).
+- `log.roll.secs`: The maximum time before a new log is rolled out (will apply if value is not 0), even if it has not reached the size limit.
 - `log.roll.jitter.secs`: If not 0, a maximum random jitter will be computed from [0, value) and that will be subtracted from _log.roll.secs_ value, in order to avoid thundering herd problems when rolling segments.
 - `flush.messages`: The number of messages accumulated on a log before they are flushed, by means of `fdatasync()` on disk. If value is set to 0, this will be ignored. Flushing is useful for resilience, and always takes place on a dedicated thread.
 - `flush.secs`: The amount of time the log can have dirty data, before a flush is forced, if value is not 0. See previous option for more information on flush semantics.
