@@ -29,14 +29,13 @@ The configuration displayed here contains all available keys, along with their d
 ```bash
 $> cat /data/TankTopics/orders/0/config
 retention.segments.count=0
-log.retention.secs= 604,800          # 1 week
+log.retention.secs= 1week
 log.retention.bytes=0
-log.segment.bytes=1,073,741,824      # 1GB
-log.index.interval.bytes=4096
-log.index.size.max.bytes=10,485,760  # 1 MB
+log.segment.bytes=1gb
+log.index.interval.bytes=4k
+log.index.size.max.bytes=10mb
 log.roll.jitter.secs=0
-log.roll.secs = 604,800              # 1 week
-index.interval=4096
+log.roll.secs = 1week
 flush.messages=0
 flush.secs=0
 ```
@@ -52,3 +51,16 @@ Available configuration options include:
 - `log.roll.jitter.secs`: If not 0, a maximum random jitter will be computed from [0, value) and that will be subtracted from _log.roll.secs_ value, in order to avoid thundering herd problems when rolling segments.
 - `flush.messages`: The number of messages accumulated on a log before they are flushed, by means of `fdatasync()` on disk. If value is set to 0, this will be ignored. Flushing is useful for resilience, and always takes place on a dedicated thread.
 - `flush.secs`: The amount of time the log can have dirty data, before a flush is forced, if value is not 0. See previous option for more information on flush semantics.
+
+For sizes and durations, you can use `value(unit)[,+value(unit)..` format. For example, the following are valid durations:
+- 1day
+- 1week+2hours+1minute
+- 1y
+- 1hour+5minutes
+- 80
+
+and the following valid sizes:
+- 1 tb
+- 1gb+25bytes
+- 1000
+- 1mb
