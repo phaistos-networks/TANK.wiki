@@ -60,7 +60,7 @@ For sizes and durations, you can use `value(unit)[,+value(unit)..` notations. Fo
 - 80
 
 and the following valid sizes:
-- 1 tb
+- 1tb
 - 1gb+25bytes
 - 1000
 - 1mb
