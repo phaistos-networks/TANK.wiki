@@ -280,6 +280,35 @@ for (const auto &it : client.produce_acks())
 }
 ```
 
+#### The dedicated Tank thread pattern
+A common pattern is to use a dedicated thread which interfaces with Tank, and you may queue publish or consume requests that are executed in the run loop like so:
+```cpp
+std::thread([&client, &queue, &lock]()
+{
+   TankClient client;
+
+   for (;;)
+   {
+        lock.lock();
+        // drain the queue, and execute client.produce() or client.consume()
+        lock.unlock();
+
+        client.poll(1e3);
+
+        // consider client.captured_faults(), etc.
+   }
+}).detach();
+```
+This works great, except when you 'd like other threads to queue some requests and immediately wake up your tank thread which is likely asleep in TankClient::poll(), to process all queued requests. Without that functionality, in this example, you may wait for upto 1 seconds(1e3 milliseconds) until that happens.  
+There is a useful method you can use to interrupt poll, so that it will return and thus wake up your thread, and immediately consider the queued requests. That method is `TankClient::interrupt_poll()`. When invoked, it will force poll() to return, thereby returning control to its callee immediately.  
+So, continuing our example, if one of the threads wanted to queue, say, a produce request it could do it like so:
+```cpp
+lock.lock();
+queue.push_back(new produce_request(...));
+lock.unlock();
+client.interrupt_poll();
+```
+
 
 
 
