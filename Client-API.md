@@ -280,6 +280,15 @@ for (const auto &it : client.produce_acks())
 }
 ```
 
+There is also a new `should_poll()` TankClient method. It returns true if we should poll now or in the future, because there are pending acknowledgements or responses from the Tank brokers.  
+Example use:
+```cpp
+if (tankClient.should_poll())
+    tankClient.poll(8e2);
+```
+
+
+
 #### The dedicated Tank thread pattern
 A common pattern is to use a dedicated thread which interfaces with Tank, and you may queue publish or consume requests that are executed in the run loop like so:
 ```cpp
