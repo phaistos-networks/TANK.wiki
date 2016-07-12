@@ -7,7 +7,7 @@ $> docker run -v TankTopics:/data -p 11011:11011 phaistos/tank
 
 This will download the image from Docker Hub, if it’s not locally available already, and run the tank service. You can access it at localIPAddress:11011. 
 
-You can use the [Client library](Client-API) to build apps to interface with it, and you can also use `tank-cli` included in the image like so:
+You can use the [Client library](Client-API) to build apps to interface with it, and you can also use [tank-cli](Tank-CLI) included in the image like so:
 
 ```bash
 $> docker run -ti phaistos/tank tank-cli -b localIPAddress:11011 -t events set first second "third message"
