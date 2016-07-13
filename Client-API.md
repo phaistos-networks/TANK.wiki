@@ -319,6 +319,23 @@ client.interrupt_poll();
 ```
 
 
+## Client configuration
+By default, as of version 0.20, the low-level Tank client will automatically queue outgoing requests and will retry them in case of network errors, based on a simple exponential backoff scheme, until it either succeeds again or it fails too many times. 
+
+So if, for example, your Tank standalone broker is stopped so that you can update your configuration or create more topics or partitions and restarted afterwards, the client will re-establish the connection and forward the queued pending requests to it, in order (if that happens within a short amount of time).  
+
+If the client fails over 3 times to establish a connection, the broker will become unavailable for 1 minute, and all requests in that time will fail. After that 1 minute, the client will try again in case the problem is resolved. 
+The retry times and time until retry thresholds will be configurable in a future update. 
+
+If you would like all requests to fail immediately if the client can't communicate with the broker, as opposed to retrying as described earlier, you can use the `TankClient::set_retry_strategy()` method. When this retry strategy is selected, on network failure, the broker will flagged as unavailable for 8 seconds and all requests will fail until after 8 seconds when the connection will be retried.
+
+For now, two retry strategies are implemented.  
+- TankClient::RetryStrategy::RetryAlways 
+- TankClient::RetryStrategy::RetryNever
+
+Use `TankClient::set_retry_strategy()` to select either.
 
 
+
+---
 This page is a WIP. Expect updates with more examples and more in-depth/expanded explanation of the various methods and semantics. The API will expand soon, to support new functionality.
