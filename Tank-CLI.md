@@ -9,7 +9,7 @@ to get started.
 This is an example of using tank-cli to first produce some messages to a partition, and then consume those messages from Tank.
 
 ```bash
-$> ./tank-cli  -t  msgs -b :11011 set first second "third message"
+$> ./tank-cli  -t msgs -b :11011 set first second "third message"
 ```
 
 ```bash
