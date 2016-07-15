@@ -1,3 +1,6 @@
+##### Log Abstraction
+A log stores entries or records, usually all sharing the same format and encoding characteristics. Entries can only be appended to a log, they cannot be inserted between other existing older entries. 
+
 #### Topic
 Topics are categories of messages produced by producer applications, and consumed by other applications. For example "notifications", "clicks", "orders", "index updates".
 
