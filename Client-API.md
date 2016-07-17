@@ -1,4 +1,4 @@
-There is currently a low level client for C++1 available. There will be high-level level clients available in the future. 
+There is currently a low level client for C++ available. There will be high-level level clients available in the future. 
 This page describes the low level client API. Hopefully, someone will create clients for other languages. PRs are more than welcome.
 
 To use the tank client
