@@ -348,7 +348,7 @@ Please note that the client will retry all requests(if RetryAlways is selected) 
 This is because the client cannot deterministically know if, after having queued the request by writing it to the socket buffer, the broker has received it, processed it, sent a response, or the response failed to reach the client. It could have failed in any of those above steps, but we can't know. 
 Thus, to avoid the likelihood of publishing the same messages more than once, the client will never retry in that case, it will fail the request.
 
-In the future, another option will be made available for selecting a different retry strategy for non-idempotent requests
+In the future, another option will be made available for selecting a different retry strategy for non-idempotent requests.
 
 ---
 This page is a WIP. Expect updates with more examples and more in-depth/expanded explanation of the various methods and semantics. The API will expand soon, to support new functionality.
