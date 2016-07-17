@@ -343,9 +343,10 @@ For now, two retry strategies are implemented.
 
 Use `TankClient::set_retry_strategy()` to select either.
 
-Please note that the client will retry all requests(if RetryAlways is selected) if it didn't get a chance to send the request, but it will only retry idempotent (e.g consume requests, not publish requests) if it was able to dispatch the whole requests but haven't gotten back a response.
+Please note that the client will retry all requests(if RetryAlways is selected) if it didn't get a chance to send the request, but it will only retry _idempotent_ (e.g consume requests, not publish) requests if it was able to dispatch the whole requests but haven't gotten back a response.
 
-This is because the client cannot deterministically know if, after having queued the request by writing it to the socket buffer, the broker has received it, processed it, sent a response and response failed to reach the client. It could have failed in any of those above steps, but we can't know. Thus, to avoid the likelihood of publishing the same messages more than once, the client will never retry in that case, it will fail the request.
+This is because the client cannot deterministically know if, after having queued the request by writing it to the socket buffer, the broker has received it, processed it, sent a response, or the response failed to reach the client. It could have failed in any of those above steps, but we can't know. 
+Thus, to avoid the likelihood of publishing the same messages more than once, the client will never retry in that case, it will fail the request.
 
 In the future, another option will be made available for selecting a different retry strategy for non-idempotent requests
 
