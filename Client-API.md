@@ -29,6 +29,14 @@ so that all consume and produce requests for the "updates" topic will be routed 
 Those static routing rules have precedence over the default leader route. That is, if no specific route has been specified for a topic, the default route will be used instead.
 
 
+## Core semantics
+The low-level client can have multiple requests in-flight. That is, once you made a request, it will not block until it gets back a response from the broker, nor will it disallow new requests until you have received a response for the first request. You can have as many pending requests, and responses for them may come out of order (though almost always they will be returned in-order). 
+
+Most requests(true for publish and consume requests) are identified by a client request ID, which is returned by the the respective TankClient method call. When you get a response or an error, you can check the client request ID to identify the matching request. This is a powerful execution model and is designed for flexibility and performance.
+
+The client will also intelligently deal with transient network or unavailability errors, by retaining the outgoing requests and retrying them if needed and if possible. See later for retry semantics. 
+
+
 
 
 ### Issuing Requests
@@ -335,7 +343,11 @@ For now, two retry strategies are implemented.
 
 Use `TankClient::set_retry_strategy()` to select either.
 
+Please note that the client will retry all requests(if RetryAlways is selected) if it didn't get a chance to send the request, but it will only retry idempotent (e.g consume requests, not publish requests) if it was able to dispatch the whole requests but haven't gotten back a response.
 
+This is because the client cannot deterministically know if, after having queued the request by writing it to the socket buffer, the broker has received it, processed it, sent a response and response failed to reach the client. It could have failed in any of those above steps, but we can't know. Thus, to avoid the likelihood of publishing the same messages more than once, the client will never retry in that case, it will fail the request.
+
+In the future, another option will be made available for selecting a different retry strategy for non-idempotent requests
 
 ---
 This page is a WIP. Expect updates with more examples and more in-depth/expanded explanation of the various methods and semantics. The API will expand soon, to support new functionality.
