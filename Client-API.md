@@ -36,6 +36,7 @@ Most requests(true for publish and consume requests) are identified by a client 
 
 The client will also intelligently deal with transient network or unavailability errors, by retaining the outgoing requests and retrying them if needed and if possible. See later for retry semantics. 
 
+For example, you may be generating 100s of messages/second; ideally you 'd use some bundling scheme so that you could take advantage of bundle compression semantics and publish say, 10 of those/time as opposed to 1/time as soon as it is generated(although support for [broker-side batching is planned](https://github.com/phaistos-networks/TANK/issues/18)), but if you choose to just immediately publish one at time, you won't need to wait for a response; you can just invoke the publish() method which will return immediately, and later you will get an acknowledgment for each of those requests.
 
 
 
