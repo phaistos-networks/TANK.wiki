@@ -137,6 +137,12 @@ The third is for topic "clicks" and partition id 0. This time, we have been trac
 
 The 2nd argument to consume(), the maximum wait time when we are tailing from the topic (which applies to the request for "orders"/0) is specified as 2 seconds(2,000ms), and the 3d argument is set to 0, because we want the broker to respond immediately if any messages are published, no matter how much that amounts to in terms of bytes. See earlier for description of that argument.
 
+##### Alternative methods for accessing a single topic's partition data
+You can alternatively use `TankClient::consume_from()` and `TankClient::produce_to()` if you only want to consume from a single topic or produce to a single topic respectively. 
+
+However, please make sure to **always** use the canonical TankClient::consume() and TankClient::produce() methods if you want to consume or produce to multiple partitions, because those methods will batch the requests that will reach the same broker together and therefore will require far fewer transmission time and processing time from the broker. Unless you absolutely only want to access a single partition, use those methods.
+
+
 
 #### Getting results
 ```cpp
