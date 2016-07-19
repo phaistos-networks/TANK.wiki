@@ -5,7 +5,7 @@ If the index file is missing or is empty but shouldn’t be, Tank will retry to 
 You can also use tank to verify segment log files, using:
 
 ```bash
-$> tank verify topic/partition/*
+$> tank verify DataFiles/topic/partition/*
 ```
 
 This will scan all provided segment files(logs and indices), making sure they are valid. 
