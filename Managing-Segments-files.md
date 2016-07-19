@@ -8,5 +8,5 @@ You can also use tank to verify segment log files, using:
 $> tank verify topic/partition/*log
 ```
 
-This will scan all provided log files, making sure they are valid. 
-Note that if you verify the current segment’s log (*.log file) it may fail because it may be currently updated ; retry or stop tank and verify it.
+This will scan all provided segment files(logs and indices), making sure they are valid. 
+Note that if you try to verify the current segment files, it may fail because it may be currently updated ; retry or stop tank and verify it.
