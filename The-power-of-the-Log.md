@@ -8,4 +8,5 @@ This is a collection of some very interesting and useful links to write-ups that
 - https://www.oreilly.com/ideas/why-local-state-is-a-fundamental-primitive-in-stream-processing 
 - [Kafka, Samza and the Unix Philosophy of Distributed Data](https://martin.kleppmann.com/papers/kafka-debull15.pdf) [pdf]
 - https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101
-- https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102                                                                        
+- https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102       
+- [Dataflow: A Unified Model for Batch and Streaming Data Processing](https://youtu.be/3UfZN59Nsk8) [youtube]
