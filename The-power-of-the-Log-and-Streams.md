@@ -18,3 +18,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - http://www.confluent.io/product/kafka-streams
 - https://aws.amazon.com/kinesis/streams/
 - https://cloud.google.com/dataflow/model/windowing
+- https://azure.microsoft.com/en-us/services/event-hubs/
