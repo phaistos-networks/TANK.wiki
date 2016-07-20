@@ -5,7 +5,8 @@ A log stores entries or records, usually all sharing the same format and encodin
 Topics are categories of messages produced by producer applications, and consumed by other applications. For example "notifications", "clicks", "orders", "index updates".
 
 #### Partitions
-A partition is the physical division of a topic. Partitions are used for redundancy (when not running in stand-alone mode, they are replicated to other brokers in a Tank cluster), and also facilitate partitioning work among consumers, whereas each partition is drained(consumed from) a single consumer. Also, since each partition must fit on the servers that host it, using multiple partitions allows the topic to scale beyond the size of a single node.
+A partition is the physical division of a topic. Partitions are used for redundancy (when not running in stand-alone mode, they are replicated to other brokers in a Tank cluster), and also facilitate partitioning work among consumers, whereas each partition is drained(consumed from) a single consumer. Also, since each partition must fit on the servers that host it, using multiple partitions allows the topic to scale beyond the size of a single node.  
+Messages within a partition are totally ordered (no ordering guarantees across different partitions).
 
 #### Messages
 A message is made up of a value(arbitrary data, of upto 4GB in size, though typically it should be much lower than that), a timestamp in milliseconds that represents the time the message was created(**event time**, as opposed to **processing time** which is when a consumer - e.g a data processing engine receives the event from TANK), and, optionally, a key of length upto 255 characters for that message. Messages usually don't have keys, but they can be useful for compactions and stream processing topologies (compactions and stream processing is not currently implemented, they will be in future releases).  
@@ -18,6 +19,8 @@ The Tank Client uses heuristics to select a compression codec based on the set o
 
 #### Sequence Numbers
 Every message is uniquely identified by a sequence number, a uint64-bit integer. The first message published into a partition is assigned sequence number 1. Every subsequent message published is assigned a sequence number equal to the last assigned number plus 1. 
+The sequence number is a per-partition monotonically increasing number (analogous to Kafka's "offsets").
+
 
 #### Segments 
 All bundles(which include messages) are stored physically in segments on each broker's underlying filesystem. A segment is comprised of a log file and an index file. There is a 'current' segment for each topic, and its append-only log and index files are mutable, where all older 'sealed/frozen' past segments(log and index file pairs) are immutable.  
