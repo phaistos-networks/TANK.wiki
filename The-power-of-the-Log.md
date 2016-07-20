@@ -1,5 +1,7 @@
 This is a collection of some very interesting and useful links to write-ups that can help you understand the power of the Log abstraction, and how various organizations rely on them. Most of them originate from the wonderful folks at [Confluent](http://www.confluent.io) (most of them ex-LinkedIn engineers), who have popularized the Log (although, of course, it has been in-use for a long time now and is a core technology of most databases and other various systems).
 
+The linked pages/videos/presentations are not strictly about logs and streams, although they are core to the discussed topic. They are also about stream processing, lambda and kappa architecture, and other related topics.
+
 
 - https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying : Start Here. Jay Krep's great and highly influential write-up on the Log semantics and its power
 - http://www.confluent.io/blog/stream-data-platform-1/ and http://www.confluent.io/blog/stream-data-platform-2/
@@ -10,3 +12,5 @@ This is a collection of some very interesting and useful links to write-ups that
 - https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101
 - https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102       
 - [Dataflow: A Unified Model for Batch and Streaming Data Processing](https://youtu.be/3UfZN59Nsk8) [youtube]
+- https://www.oreilly.com/ideas/questioning-the-lambda-architecture
+- https://blog.twitter.com/2015/handling-five-billion-sessions-a-day-in-real-time
