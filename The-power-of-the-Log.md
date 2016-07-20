@@ -5,4 +5,7 @@ This is a collection of some very interesting and useful links to write-ups that
 - http://www.confluent.io/blog/stream-data-platform-1/ and http://www.confluent.io/blog/stream-data-platform-2/
 - https://engineering.linkedin.com/blog/2016/04/kafka-ecosystem-at-linkedin
 - http://engineeringblog.yelp.com/2016/07/billions-of-messages-a-day-yelps-real-time-data-pipeline.html
-                                                                       
+- https://www.oreilly.com/ideas/why-local-state-is-a-fundamental-primitive-in-stream-processing 
+- [Kafka, Samza and the Unix Philosophy of Distributed Data](https://martin.kleppmann.com/papers/kafka-debull15.pdf) [pdf]
+- https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101
+- https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102                                                                        
