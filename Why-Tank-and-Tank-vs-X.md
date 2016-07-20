@@ -2,6 +2,6 @@ As [Jay Kreps](https://twitter.com/jaykreps) remarked in his now  seminal “[Th
 
 > Furthermore, the focus on the algorithms obscures the underlying log abstraction systems need. I suspect we will end up focusing more on the log as a commoditized building block irrespective of its implementation in the same way we often talk about a hash table without bothering to get in the details of whether we mean the murmur hash with linear probing or some other variant. **The log will become something of a commoditized interface, with many algorithms and implementations competing to provide the *best guarantees* and *optimal performance*.**
 
-Indeed, this is a different implementation of the log abstraction, specially designed and engineered for optimal (very high) performance, without sacrificing safety and durability and being particular resilient to various conditions that can affect the data integrity.
+Indeed, this is a different implementation of the log abstraction, specifically designed and engineered for optimal (very high) performance, without sacrificing safety and durability, and being particular resilient to various conditions that can affect the data integrity.
 
 Other than implementing the core log abstraction semantics, it differs significantly from other similar systems (Kafka, Kinesis, Google Pub/Sub, etc). This page will be updated with information describing the differences in current implementation and semantics among the most popular alternatives and Tank.
