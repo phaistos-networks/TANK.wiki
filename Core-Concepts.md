@@ -1,5 +1,5 @@
 ##### Log Abstraction
-A log stores entries or records, usually all sharing the same format and encoding characteristics. Entries can only be appended to a log, they cannot be inserted between other existing older entries. 
+A log stores entries or records, usually all sharing the same format and encoding characteristics. Entries can only be appended to a log, they cannot be inserted between other existing older entries. Read more in [Jey Krep's write-up](https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying).
 
 #### Topic
 Topics are categories of messages produced by producer applications, and consumed by other applications. For example "notifications", "clicks", "orders", "index updates".
@@ -27,7 +27,6 @@ Based on retention and limits configuration, the current segment may become an i
 There will always be a single mutable segment. Their log file will be named as `num_ts.log` and their index file as `num.index`, whereas num is the sequence number of the first message stored in that segment, and ts is the creation timestamp in Unix epoch time.
 
 There will be 0 or more immutable segments. Their log file will be named as `first-last_ts.ilog` and their index file as `first.index`, whereas first is the sequence number of the first message stored in that segment, and, conversely, last sequence number of the last message stored in the segment. ts is the creation timestamp in Unix epoch time.
-
 
 
 
