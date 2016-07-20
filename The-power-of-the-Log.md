@@ -1,0 +1,8 @@
+This is a collection of some very interesting and useful links to write-ups that can help you understand the power of the Log abstraction, and how various organizations rely on them. Most of them originate from the wonderful folks at [Confluent](http://www.confluent.io) (most of them ex-LinkedIn engineers), who have popularized the Log (although, of course, it has been in-use for a long time now and is a core technology of most databases and other various systems).
+
+
+- https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying : Start Here. Jay Krep's great and highly influential write-up on the Log semantics and its power
+- http://www.confluent.io/blog/stream-data-platform-1/ and http://www.confluent.io/blog/stream-data-platform-2/
+- https://engineering.linkedin.com/blog/2016/04/kafka-ecosystem-at-linkedin
+- http://engineeringblog.yelp.com/2016/07/billions-of-messages-a-day-yelps-real-time-data-pipeline.html
+                                                                       
