@@ -14,3 +14,6 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - [Dataflow: A Unified Model for Batch and Streaming Data Processing](https://youtu.be/3UfZN59Nsk8) [youtube]
 - https://www.oreilly.com/ideas/questioning-the-lambda-architecture
 - https://blog.twitter.com/2015/handling-five-billion-sessions-a-day-in-real-time
+- https://cloud.google.com/dataflow/
+- http://www.confluent.io/product/kafka-streams
+- https://aws.amazon.com/kinesis/streams/
