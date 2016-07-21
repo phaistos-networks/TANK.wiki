@@ -19,3 +19,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - https://aws.amazon.com/kinesis/streams/
 - https://cloud.google.com/dataflow/model/windowing
 - https://azure.microsoft.com/en-us/services/event-hubs/ (See also https://blogs.msdn.microsoft.com/opensourcemsft/2015/08/08/choosing-between-azure-event-hub-and-kafka-what-you-need-to-know/   -- note that Azure Service Bus attempts to match RabbitMQ, whereas Azure Event Hubs is analogous to Kafka )
+- https://github.com/GoogleCloudPlatform/DataflowJavaSDK
