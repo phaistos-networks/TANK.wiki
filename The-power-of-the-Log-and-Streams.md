@@ -22,3 +22,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - https://azure.microsoft.com/en-us/services/event-hubs/ (See also https://blogs.msdn.microsoft.com/opensourcemsft/2015/08/08/choosing-between-azure-event-hub-and-kafka-what-you-need-to-know/   -- note that Azure Service Bus attempts to match RabbitMQ, whereas Azure Event Hubs is analogous to Kafka )
 - https://github.com/GoogleCloudPlatform/DataflowJavaSDK
 - http://www.confluent.io/blog/turning-the-database-inside-out-with-apache-samza/
+- [Designing Data-Intensive Applications](http://dataintensive.net) : The book to read to understand those and other concepts
