@@ -12,6 +12,7 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101
 - https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-102       
 - [Dataflow: A Unified Model for Batch and Streaming Data Processing](https://youtu.be/3UfZN59Nsk8) [youtube]
+- [Immutability Changes Everything](http://cidrdb.org/cidr2015/Papers/CIDR15_Paper16.pdf) [pdf]
 - https://www.oreilly.com/ideas/questioning-the-lambda-architecture
 - https://blog.twitter.com/2015/handling-five-billion-sessions-a-day-in-real-time
 - https://cloud.google.com/dataflow/
