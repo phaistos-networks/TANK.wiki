@@ -6,7 +6,7 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying : Start Here. Jay Krep's great and highly influential write-up on the Log semantics and its power
 - http://www.confluent.io/blog/stream-data-platform-1/ and http://www.confluent.io/blog/stream-data-platform-2/
 - https://engineering.linkedin.com/blog/2016/04/kafka-ecosystem-at-linkedin
-- http://engineeringblog.yelp.com/2016/07/billions-of-messages-a-day-yelps-real-time-data-pipeline.html
+- http://engineeringblog.yelp.com/2016/07/billions-of-messages-a-day-yelps-real-time-data-pipeline.html and http://engineeringblog.yelp.com/2016/08/streaming-mysql-tables-in-real-time-to-kafka.html
 - https://www.oreilly.com/ideas/why-local-state-is-a-fundamental-primitive-in-stream-processing 
 - [Kafka, Samza and the Unix Philosophy of Distributed Data](https://martin.kleppmann.com/papers/kafka-debull15.pdf) [pdf]
 - https://www.oreilly.com/ideas/the-world-beyond-batch-streaming-101
@@ -23,3 +23,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - https://github.com/GoogleCloudPlatform/DataflowJavaSDK
 - http://www.confluent.io/blog/turning-the-database-inside-out-with-apache-samza/
 - [Designing Data-Intensive Applications](http://dataintensive.net) : The book to read to understand those and other concepts
+- http://githubengineering.com/gh-ost-github-s-online-migration-tool-for-mysql/
