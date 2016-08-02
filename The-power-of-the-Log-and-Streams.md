@@ -23,4 +23,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - https://github.com/GoogleCloudPlatform/DataflowJavaSDK
 - http://www.confluent.io/blog/turning-the-database-inside-out-with-apache-samza/
 - [Designing Data-Intensive Applications](http://dataintensive.net) : The book to read to understand those and other concepts
-- http://githubengineering.com/gh-ost-github-s-online-migration-tool-for-mysql/
+- http://githubengineering.com/gh-ost-github-s-online-migration-tool-for-mysql/ (if you want to build something like that yourself, and do not want to use or study any of the many libraries on GH, [ready the Binary Log internals](https://dev.mysql.com/doc/internals/en/binary-log.html))
