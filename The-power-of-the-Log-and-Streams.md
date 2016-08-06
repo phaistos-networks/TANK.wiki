@@ -24,3 +24,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - http://www.confluent.io/blog/turning-the-database-inside-out-with-apache-samza/
 - [Designing Data-Intensive Applications](http://dataintensive.net) : The book to read to understand those and other concepts
 - http://githubengineering.com/gh-ost-github-s-online-migration-tool-for-mysql/ (if you want to build something like that yourself, and do not want to use or study any of the many libraries on GH, [ready the Binary Log internals](https://dev.mysql.com/doc/internals/en/binary-log.html))
+- [Event Sourcing basics]([http://docs.geteventstore.com/introduction/3.8.1/event-sourcing-basics/) - EventStore is an open source, functional database, with Complex Event Processing in Javascript. It stores the data as a series of immutable events over time, making it easy to build event-sourced applications. [Jet.com](http://jet.com/) uses it along with Kafka.
