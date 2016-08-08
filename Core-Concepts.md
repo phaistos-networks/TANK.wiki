@@ -9,7 +9,8 @@ A partition is the physical division of a topic. Partitions are used for redunda
 Messages within a partition are totally ordered (no ordering guarantees across different partitions).
 
 #### Messages
-A message is made up of a value(arbitrary data, of upto 4GB in size, though typically it should be much lower than that), a timestamp in milliseconds that represents the time the message was created(**event time**, as opposed to **processing time** which is when a consumer - e.g a data processing engine receives the event from TANK), and, optionally, a key of length upto 255 characters for that message. Messages usually don't have keys, but they can be useful for compactions and stream processing topologies (compactions and stream processing is not currently implemented, they will be in future releases).  
+A message is made up of a value(arbitrary data, of upto 4GB in size, though typically it should be much lower than that), a timestamp in milliseconds that represents the time the message was created(**event time**, as opposed to **processing time** which is when a consumer - e.g a data processing engine receives the event from TANK), and, optionally, a key of length upto 255 characters for that message. Messages usually don't have keys, but they can be useful for compactions and stream processing topologies.
+Compaction is implemented and supported but not yet enabled on Tank. It will be tunable via configuration options. Stream processing will be implemented in future releases.  
 Every message is identified by a sequence number.
 
 #### Bundles
