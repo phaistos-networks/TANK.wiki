@@ -1,4 +1,4 @@
-When you [build Tank](Building-Tank), you will also get `tank-cli`. This is a handy command-line interface to Tank brokers. You can use it to consume messages from Tank, produce messages to it, run benchmarks, and in the future the functionality will be extended to support more commands.
+When you [build Tank](Building-Tank), you will also get `tank-cli`. This is a handy command-line interface to Tank brokers. You can use it to consume messages from Tank, produce messages to it, run benchmarks, discover partitions, mirror messages across brokers, and in the future the functionality will be extended to support more commands.
 
 You can use
 ```bash
