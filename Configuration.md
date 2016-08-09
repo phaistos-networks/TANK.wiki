@@ -20,6 +20,16 @@ $> ls /data/TankTopics/orders/
 0  1  2  4  5
 ```
 
+
+Please note that you can create new topic using [tank-cli](Tank-CLI) like so:
+```bash
+$> ./tank-cli -t messages -b :11011 create_topic 64
+```
+this will create a new topic named 'messages' with 64 partitions on broker at endpoint localhost:11011
+
+
+
+
 You can optionally create a file in any of partition directory named `config`, and in there you can specify key-value configuration options that override the topic options, which can also be specified in a file named config in the the topic directory.
 
 The config file contains key=value declarations, each in its own line. Most of those match Kafka's both in name and semantics, with a few exceptions. This is chosen for simplicity, and because many people are already familiar/using Kafka anyway, and there is no need come up with a different naming scheme.
@@ -39,6 +49,7 @@ log.roll.secs = 1week
 flush.messages=0
 flush.secs=0
 ```
+
 
 Available configuration options include:
 - `retention.segments.count`: Maximum number of immutable segments per partition. If this not 0, and the number of such segments is greater than that number, however many oldest segments will be removed to comply with this limit. Please note this count does not include the current read/write segment.
