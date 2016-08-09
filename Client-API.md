@@ -357,5 +357,10 @@ Thus, to avoid the likelihood of publishing the same messages more than once, th
 
 In the future, another option will be made available for selecting a different retry strategy for non-idempotent requests.
 
+
+ 
+## Managing Brokers
+You can use `TankClient::discover_partitions()` and `TankClient::create_topic()` directly, although you should use [tank-cli](Tank-CLI) to create new topics and discover topic partitions.
+
 ---
 This page is a WIP. Expect updates with more examples and more in-depth/expanded explanation of the various methods and semantics. The API will expand soon, to support new functionality.
