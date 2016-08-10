@@ -48,6 +48,8 @@ log.roll.jitter.secs=0
 log.roll.secs = 1week
 flush.messages=0
 flush.secs=0
+log.cleanup.policy=delete
+log.cleaner.min.cleanable.ratio=0.5
 ```
 
 
@@ -62,6 +64,8 @@ Available configuration options include:
 - `log.roll.jitter.secs`: If not 0, a maximum random jitter will be computed from [0, value) and that will be subtracted from _log.roll.secs_ value, in order to avoid thundering herd problems when rolling segments.
 - `flush.messages`: The number of messages accumulated on a log before they are flushed, by means of `fdatasync()` on disk. If value is set to 0, this will be ignored. Flushing is useful for resilience, and always takes place on a dedicated thread.
 - `flush.secs`: The amount of time the log can have dirty data, before a flush is forced, if value is not 0. See previous option for more information on flush semantics.
+- `log.cleanup.policy`: This can set to either "delete" or "cleanup". The default delete setting will consider the retention options described above in order to determine when and what tail (earliest) segments to delete from a partition. If instead cleanup is specified, then, potentially, a compaction for that partition will be scheduled. See [compactions](Compactions) for how this work and why this is useful.
+- `log.cleaner.min.cleanable.ratio`: If the ratio of the log(in aggregate file size of segments, for all segments that have not been compacted in the past) to the aggregate file size sum of all segments is higher or equal this number, a compaction will be scheduled for the partition. The lower this ratio, the less duplication in the partition log, but will require more frequent cleanups and thus will require more I/O.
 
 For sizes and durations, you can use `value(unit)[,+value(unit)..` notation. For example, the following are valid durations:
 - 1day
