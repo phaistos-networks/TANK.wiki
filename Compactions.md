@@ -1,0 +1,1 @@
+Tank supports compactions(otherwise known as cleanups), and the design and implementation matches [Kafka's semantics](https://cwiki.apache.org/confluence/display/KAFKA/Log+Compaction). Please refer to Kafka's documentation for now (this page will be updated later). 
