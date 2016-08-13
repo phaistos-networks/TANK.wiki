@@ -17,7 +17,7 @@ $> docker run -ti phaistos/tank tank-cli -b localIPAddress:11011 -t events get 0
 where localIPAddress is your local IP address. 
 If you can run docker with `—net=host`, you can replace localIPAddress with 127.0.0.1
 
-Please note that Tank is under heavy development, so you may want to update your image periodically to take advantage of new features and bug fixes:
+Please note that Tank is under development, so you may want to update your image periodically to take advantage of new features and any bug fixes:
 
 ```bash
 $> docker pull phaistos/tank
