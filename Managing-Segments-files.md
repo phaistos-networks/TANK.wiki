@@ -9,4 +9,4 @@ $> tank verify DataFiles/topic/partition/*
 ```
 
 This will scan all provided segment files(logs and indices), making sure they are valid. 
-Note that if you try to verify the current segment files, it may fail because they me currently updated ; retry or stop tank and verify them.
+Note that if you try to verify the _current_ segment files, it may fail because they maybe currently updated ; retry or stop tank and verify them.
