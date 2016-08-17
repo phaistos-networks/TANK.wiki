@@ -1,5 +1,7 @@
-There is currently a low level client for C++ available. There will be high-level level clients available in the future. 
-This page describes the low level client API. Hopefully, someone will create clients for other languages. PRs are more than welcome.
+This wiki page describes the API and client semantics of the C++ client.  
+Please see the new  **[Java Tank client library](https://github.com/phaistos-networks/TANK-JavaClient)** for how to use the Java library to interface with Tank.
+
+
 
 To use the tank client
 ```cpp
