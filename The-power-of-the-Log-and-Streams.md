@@ -1,6 +1,6 @@
 This is a collection of some very interesting and useful links to write-ups that can help you understand the power of the Log abstraction, and how various organizations rely on them. Most of them originate from the wonderful folks at [Confluent](http://www.confluent.io) (most of them ex-LinkedIn engineers), who have popularized the Log (although, of course, it has been in-use for a long time now and is a core technology of most databases and other various systems).
 
-The linked pages/videos/presentations are not strictly about logs and streams, although they are core to the discussed topic. They are also about stream processing, lambda and kappa architecture, reactive programming, and other related topics.
+The linked pages/videos/presentations are not strictly about logs and streams, although they are core to the discussed topic. They are also about stream processing, lambda and kappa architecture, reactive programming, event-sourcing and CQRS, and other related topics.
 
 
 - https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying : Start Here. Jay Krep's great and highly influential write-up on the Log semantics and its power
@@ -31,3 +31,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - http://squirrel.pl/blog/2015/08/31/introduction-to-event-sourcing-and-command-query-responsibility-segregation/
 - [Introducing the Command Query Responsibility Segregation Pattern](https://msdn.microsoft.com/en-us/library/jj591573.aspx)
 - [Command and Query Responsibility Segregation (CQRS) Pattern](https://msdn.microsoft.com/en-us/library/dn568103.aspx)
+- http://bravenewgeek.com/you-cannot-have-exactly-once-delivery/
