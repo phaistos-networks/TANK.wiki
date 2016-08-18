@@ -27,3 +27,7 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - [Event Sourcing basics](http://docs.geteventstore.com/introduction/3.8.1/event-sourcing-basics/) - EventStore is an open source, functional database, with Complex Event Processing in Javascript. It stores the data as a series of immutable events over time, making it easy to build event-sourced applications. [Jet.com](http://jet.com/) uses it along with Kafka.  More about the Event Sourcing pattern [here](https://msdn.microsoft.com/en-us/library/dn589792.aspx) and [here](http://martinfowler.com/eaaDev/EventSourcing.html).
 - https://github.com/OpenHFT/Chronicle-Queue
 - http://www.confluent.io/blog/making-sense-of-stream-processing/
+- https://en.wikipedia.org/wiki/Command–query_separation
+- http://squirrel.pl/blog/2015/08/31/introduction-to-event-sourcing-and-command-query-responsibility-segregation/
+- [Introducing the Command Query Responsibility Segregation Pattern](https://msdn.microsoft.com/en-us/library/jj591573.aspx)
+- [Command and Query Responsibility Segregation (CQRS) Pattern](https://msdn.microsoft.com/en-us/library/dn568103.aspx)
