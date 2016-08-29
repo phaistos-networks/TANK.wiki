@@ -39,7 +39,7 @@ The configuration displayed here contains all available keys, along with their d
 ```bash
 $> cat /data/TankTopics/orders/0/config
 retention.segments.count=0
-log.retention.secs= 1week
+log.retention.secs= 0
 log.retention.bytes=0
 log.segment.bytes=1gb
 log.index.interval.bytes=4k
