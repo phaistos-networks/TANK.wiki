@@ -32,3 +32,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - [Introducing the Command Query Responsibility Segregation Pattern](https://msdn.microsoft.com/en-us/library/jj591573.aspx)
 - [Command and Query Responsibility Segregation (CQRS) Pattern](https://msdn.microsoft.com/en-us/library/dn568103.aspx)
 - http://bravenewgeek.com/you-cannot-have-exactly-once-delivery/
+- http://concord.io/
