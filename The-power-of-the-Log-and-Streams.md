@@ -1,5 +1,4 @@
 This is a collection of some very interesting and useful links to write-ups that can help you understand the power of the Log abstraction, and how various organizations rely on them. Most of them originate from the wonderful folks at [Confluent](http://www.confluent.io) (most of them ex-LinkedIn engineers), who have popularized the Log (although, of course, it has been in-use for a long time now and is a core technology of most databases and other various systems).
-
 The linked pages/videos/presentations are not strictly about logs and streams, although they are core to the discussed topic. They are also about stream processing, lambda and kappa architecture, reactive programming, event-sourcing and CQRS, and other related topics.
 
 
@@ -23,6 +22,12 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - https://github.com/GoogleCloudPlatform/DataflowJavaSDK
 - http://www.confluent.io/blog/turning-the-database-inside-out-with-apache-samza/
 - [Designing Data-Intensive Applications](http://dataintensive.net) : The book to read to understand those and other concepts
+- https://cqrs.wordpress.com/ : 
+
+> This site is an attempt to create a place that you can come to in order to learn about CQRS, Event Sourcing, and lots of other good stuff. There are many documents and videos of training available here.
+> The material here is a result of hundreds if not thousands of hours of work being made available to you. If you find it useful check out the donate link on the side bar.
+
+- https://cqrs.wordpress.com/documents/building-event-storage/
 - http://githubengineering.com/gh-ost-github-s-online-migration-tool-for-mysql/ (if you want to build something like that yourself, and do not want to use or study any of the many libraries on GH, [ready the Binary Log internals](https://dev.mysql.com/doc/internals/en/binary-log.html))
 - [Event Sourcing basics](http://docs.geteventstore.com/introduction/3.8.1/event-sourcing-basics/) - EventStore is an open source, functional database, with Complex Event Processing in Javascript. It stores the data as a series of immutable events over time, making it easy to build event-sourced applications. [Jet.com](http://jet.com/) uses it along with Kafka.  More about the Event Sourcing pattern [here](https://msdn.microsoft.com/en-us/library/dn589792.aspx) and [here](http://martinfowler.com/eaaDev/EventSourcing.html).
 - https://github.com/OpenHFT/Chronicle-Queue
