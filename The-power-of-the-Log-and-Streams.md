@@ -39,3 +39,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - [Command and Query Responsibility Segregation (CQRS) Pattern](https://msdn.microsoft.com/en-us/library/dn568103.aspx)
 - http://bravenewgeek.com/you-cannot-have-exactly-once-delivery/
 - http://concord.io/
+- [Introduction to Streaming Data and Stream Processing with Apache Kafka](http://www.confluent.io/apache-kafka-talk-series/introduction-to-stream-processing-with-apache-kafka?aliId=175773): @jaykrep's recording
