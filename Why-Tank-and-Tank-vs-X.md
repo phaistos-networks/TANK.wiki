@@ -6,6 +6,9 @@ Indeed, this is a different implementation of the log abstraction, specifically 
 
 Other than implementing the core log abstraction semantics, it differs significantly from other similar systems (Kafka, Kinesis, Google Pub/Sub, etc). This page will be updated with information describing the differences in current implementation and semantics among the most popular alternatives and Tank.
 
+Please see [README.md](https://github.com/phaistos-networks/TANK/blob/master/README.md) for some performance metrics (comparing TANK to Kafka).
+
+
 ## Measuring Performance using tank-cli
 Start by creating a dummy topic ("test").
 ```bash
@@ -18,4 +21,3 @@ this will create a topic "test" with 16 partitions, by connecting to a Tank node
 $> ./tank-cli  -b :1122 -t test  bm p2b  -s 100 -c 513674 -B 8196   -R
 ```
 Please refer to `./tank-cli  -b :1122 -t test  bm p2b -h` for the various options. This is a producer to broker test. It will send 513674 messages, in bundles of 8196 messages each, and each message is 100 bytes long. -R disables the compression. You will get back a report with how long it took to do this and get back an ACK from Tank.
-
