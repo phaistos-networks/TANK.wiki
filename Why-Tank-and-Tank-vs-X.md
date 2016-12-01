@@ -5,3 +5,16 @@ As [Jay Kreps](https://twitter.com/jaykreps) remarked in his now  seminal “[Th
 Indeed, this is a different implementation of the log abstraction, specifically designed and engineered for optimal (very high) performance, without sacrificing safety and durability, and being particular resilient to various conditions that can affect the data integrity.
 
 Other than implementing the core log abstraction semantics, it differs significantly from other similar systems (Kafka, Kinesis, Google Pub/Sub, etc). This page will be updated with information describing the differences in current implementation and semantics among the most popular alternatives and Tank.
+
+## Measuring Performance using tank-cli
+Start by creating a dummy topic ("test").
+```bash
+$> ./tank-cli  -b :1122 -t test create_topic 16
+```
+this will create a topic "test", by connecting to a Tank node running locally, accepting connections on port 1122
+
+### Publishing Messages
+```bash
+$> ./tank-cli  -b :1122 -t test  bm p2b  -s 100 -c 513674 -B 8196   -R
+```
+Please refer to `./tank-cli  -b :1122 -t test  bm p2b -h` for the various options. This is a producer to broker test. It will send 513674 messages, in bundles of 8196 messages each, and each message is 100 bytes long. -R disables the compression. You will get back a report with how long it took to do this and get back an ACK from Tank.
