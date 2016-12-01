@@ -8,7 +8,7 @@ Tank depends on [our](http://phaistosnetworks.gr/) Switch library. Due to its br
 - Most of the original Switch containers/functions are more efficient than their STL counterparts, so eventually they will be brought over negating the need for the wrappers
 
 ### Compiling Tank
-Tank currently compiles on Linux. Support for MacOS(nee OSX) and may be other OS/architectures will be implemented soon.
+Tank currently compiles on Linux. Support for macOS(nee OSX) and may be other OS/architectures will be implemented soon(if anyone asks for them).
 
 ```bash
 $> make all
