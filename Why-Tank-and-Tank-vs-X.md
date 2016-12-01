@@ -13,8 +13,9 @@ $> ./tank-cli  -b :1122 -t test create_topic 16
 ```
 this will create a topic "test" with 16 partitions, by connecting to a Tank node running locally, accepting connections on port 1122
 
-### Publishing Messages
+### Publishing Messages (Producer To Broker)
 ```bash
 $> ./tank-cli  -b :1122 -t test  bm p2b  -s 100 -c 513674 -B 8196   -R
 ```
 Please refer to `./tank-cli  -b :1122 -t test  bm p2b -h` for the various options. This is a producer to broker test. It will send 513674 messages, in bundles of 8196 messages each, and each message is 100 bytes long. -R disables the compression. You will get back a report with how long it took to do this and get back an ACK from Tank.
+
