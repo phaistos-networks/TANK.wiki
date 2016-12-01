@@ -10,7 +10,7 @@ To use the tank client
 and link against libtank
 
 ```bash
-$> clang++ -std=c++14 app.cpp -ltank
+$> clang++ -std=c++1z app.cpp -ltank
 ```
 
 Before you use the client to connect to a stand-alone tank broker (for clustered mode, there will be a different method), you need to set the endpoint for default broker for all topic/partitions.
