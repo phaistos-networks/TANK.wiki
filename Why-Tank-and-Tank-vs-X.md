@@ -11,7 +11,7 @@ Start by creating a dummy topic ("test").
 ```bash
 $> ./tank-cli  -b :1122 -t test create_topic 16
 ```
-this will create a topic "test", by connecting to a Tank node running locally, accepting connections on port 1122
+this will create a topic "test" with 16 partitions, by connecting to a Tank node running locally, accepting connections on port 1122
 
 ### Publishing Messages
 ```bash
