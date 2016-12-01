@@ -1,6 +1,6 @@
 ## Building Instructions
 
-Tank depends on [our](http://phaistosnetworks.gr/) Switch library. Due to its bread, scope and size, it is challenging to OSS it, though [we plan to do it eventually](https://github.com/phaistos-networks/TANK/issues/5). A very lean and stripped down Switch is shipped in the repo, so that you can compile Tank, however please note that:
+Tank depends on [our](http://phaistosnetworks.gr/) Switch library. Due to its breadth, scope and size, it is challenging to OSS it, though [we plan to do it eventually](https://github.com/phaistos-networks/TANK/issues/5). A very lean and stripped down Switch is shipped in the repo, so that you can compile Tank, however please note that:
 
 - Many of the bundled data-structures, containers and functions are either a wrapper over STL, or are written specifically for Tank and differ significantly from the original Switch defs/impls.
 - Due to the that, it's possible there are bugs in the Switch included in this repo. If you find any, please report them
