@@ -42,3 +42,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - [Introduction to Streaming Data and Stream Processing with Apache Kafka](http://www.confluent.io/apache-kafka-talk-series/introduction-to-stream-processing-with-apache-kafka?aliId=175773): @jaykrep's recording
 - https://www.infoq.com/articles/microservices-aggregates-events-cqrs-part-1-richardson
 - [Greg Young - CQRS and Event Sourcing - Code on the Beach 2014](https://www.youtube.com/watch?v=JHGkaShoyNs)
+- [SMF(smurf)](https://github.com/senior7515/smf) : "Fastest durable log broker in the west." An excellent, high performance, log broker by [@ emaxerrno](https://twitter.com/emaxerrno)
