@@ -45,3 +45,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - [SMF(smurf)](https://github.com/senior7515/smf) : "Fastest durable log broker in the west." An excellent, high performance, log broker by [@ emaxerrno](https://twitter.com/emaxerrno)
 - [Apache Beam: Portable and Parallel Data Processing (Google Cloud Next '17)](https://youtu.be/owTuuVt6Oro)
 - [Mike Hanrahan at Microsoft Azure Meetup: The Jet Platform & Lessons Learned](https://www.youtube.com/watch?v=8zWJzOiNZa4&app=desktop): An excellent overview of Jet.com's technology stack. Their core infrastructure is based on event streams, event sourcing and CQRS.
+- [The Future of Event Stream Processing](http://pyroclast.io/blog/2017/05/17/the-future-of-event-stream-processing.html): Michael Drogalis's take on the future of event stream processing, and his introduction to Pyroclast.
