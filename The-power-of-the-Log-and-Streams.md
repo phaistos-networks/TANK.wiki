@@ -50,3 +50,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - [It’s Okay To Store Data In Apache Kafka](https://www.confluent.io/blog/okay-store-data-apache-kafka/): most of what Jay's describing and suggesting in this blog post is also true for Tank, and other such systems.
 - [Building a Distributed Log from Scratch](https://bravenewgeek.com/building-a-distributed-log-from-scratch-part-1-storage-mechanics/) and [part 2](https://bravenewgeek.com/building-a-distributed-log-from-scratch-part-2-data-replication/) by Tyler Treat. Part 3 forthcoming.
 - [Scaling Slack’s Job Queue](Scaling Slack’s Job Queue) : How slack solved their problem by using Kafka instead of directly feeding tasks to Redis which is used as a queue
+- [Event Sourcing is Awesome](https://tech.jet.com/blog/2016/09-07-event-sourcing-awesome/)
