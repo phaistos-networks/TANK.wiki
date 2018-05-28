@@ -51,3 +51,4 @@ The linked pages/videos/presentations are not strictly about logs and streams, a
 - [Building a Distributed Log from Scratch](https://bravenewgeek.com/building-a-distributed-log-from-scratch-part-1-storage-mechanics/) and [part 2](https://bravenewgeek.com/building-a-distributed-log-from-scratch-part-2-data-replication/) by Tyler Treat. Part 3 forthcoming.
 - [Scaling Slack’s Job Queue](Scaling Slack’s Job Queue) : How slack solved their problem by using Kafka instead of directly feeding tasks to Redis which is used as a queue
 - [Event Sourcing is Awesome](https://tech.jet.com/blog/2016/09-07-event-sourcing-awesome/)
+- [Ubiq: A Scalable and Fault-tolerant Log Processing Infrastructure](https://storage.googleapis.com/pub-tools-public-publication-data/pdf/45805.pdf) : Google's "geographically distributed framework for processing continuously growing log files in real time with high scalability, high availability and low latency".
